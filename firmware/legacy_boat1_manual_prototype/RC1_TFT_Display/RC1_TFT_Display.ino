@@ -1,5 +1,5 @@
 /*
- * I.D.R.A.K. / Inherited Boat 1 — MANUAL PROTOTYPE / COMMISSIONING AID ONLY.
+ * Inherited Boat 1 — MANUAL PROTOTYPE / COMMISSIONING AID ONLY.
  *
  * This TFT sketch exists only to exercise the inherited handheld display and
  * camera-preview path during prototype testing. It is NOT part of the final
