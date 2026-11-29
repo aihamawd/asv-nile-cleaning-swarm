@@ -13,7 +13,7 @@ The repository also preserves the inherited Boat 1 ESP32/NRF24 Arduino sketches 
 
 `firmware/legacy_boat1_manual_prototype/`
 
-They are **manual prototype and commissioning code only**. The RC transmitter was used to test inherited hardware and prove differential-thrust operation; it is **not** the intended I.D.R.A.K. control architecture. The actual project target remains autonomous operation using the Linux SBC + ROS 2 layer and STM32/autopilot-class real-time control.
+They are **manual prototype and commissioning code only**. The RC transmitter was used to test inherited hardware and prove differential-thrust operation; it is **not** the intended project control architecture. The actual project target remains autonomous operation using the Linux SBC + ROS 2 layer and STM32/autopilot-class real-time control.
 
 ## STM32 workflow
 

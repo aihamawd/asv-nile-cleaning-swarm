@@ -1,9 +1,9 @@
 /*
- * I.D.R.A.K. / Inherited Boat 1 — MANUAL PROTOTYPE ONLY.
+ * Inherited Boat 1 — MANUAL PROTOTYPE ONLY.
  *
  * Purpose: manual commissioning of inherited propulsion hardware and proof of
  * differential-thrust control. The RC transmitter is NOT part of the intended
- * final I.D.R.A.K. autonomous architecture.
+ * final autonomous architecture.
  *
  * Final project operation is autonomous. Manual RC is retained solely as a
  * test/proof-of-concept interface for inherited hardware.
@@ -58,7 +58,6 @@ int16_t readAxis(uint8_t pin,int center,bool invert){
   int range=d>=0?(4095-center):center;
   if(range<450)return 0;
   int value=d*1000/range;
-  // A position accepted as neutral for arming must also send a zero command.
   if(abs(value)<=NEUTRAL_MAX)return 0;
   if(invert)value=-value;
   return int16_t(constrain(value,-1000,1000));
@@ -88,7 +87,6 @@ void setup(){
   calibrate();
   SPI.begin(RADIO_SCK,RADIO_MISO,RADIO_MOSI,RADIO_CSN);
   if(!radio.begin()||!radio.isChipConnected()){
-    // Safe diagnostic fallback: read all joystick channels; NEVER arm or transmit.
     Serial.println("NRF24 NOT DETECTED - SAFE JOYSTICK-ONLY MODE, NO RADIO TX");
     radioReady=false;
     return;

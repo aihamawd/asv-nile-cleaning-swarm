@@ -1,5 +1,5 @@
 /*
- * I.D.R.A.K. / Inherited Boat 1 — MANUAL PROTOTYPE / COMMISSIONING AID ONLY.
+ * Inherited Boat 1 — MANUAL PROTOTYPE / COMMISSIONING AID ONLY.
  *
  * This ESP32-CAM sketch was used to verify the inherited camera hardware and
  * provide a simple Wi-Fi JPEG preview during manual prototype testing.

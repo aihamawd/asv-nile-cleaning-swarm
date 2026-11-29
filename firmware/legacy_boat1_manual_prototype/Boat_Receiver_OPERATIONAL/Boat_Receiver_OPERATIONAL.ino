@@ -1,10 +1,10 @@
 /*
- * I.D.R.A.K. / Inherited Boat 1 — MANUAL PROTOTYPE ONLY.
+ * Inherited Boat 1 — MANUAL PROTOTYPE ONLY.
  *
  * Purpose: commissioning inherited hardware and proving differential-thrust
  * propulsion, radio control, arming and failsafe behaviour.
  *
- * THIS IS NOT THE FINAL I.D.R.A.K. CONTROL ARCHITECTURE.
+ * THIS IS NOT THE FINAL AUTONOMOUS CONTROL ARCHITECTURE.
  * The project target is autonomous operation using the Linux SBC + ROS 2
  * autonomy layer and an STM32/autopilot-class real-time controller.
  * RC operation is retained only as a manual proof-of-concept/test interface.
@@ -34,8 +34,6 @@ uint32_t lastRxMs=0,lastMotorMs=0,lastPrint=0;
 int16_t thr=0,steer=0;
 struct Motor {uint8_t pwm,dir,channel,duty;int8_t direction;uint32_t zeroAt;bool inverted;};
 
-// ESP32 Arduino 2.x addresses LEDC by channel; 3.x addresses by pin or channel
-// through new ledcAttachChannel()/ledcWriteChannel() calls.
 static inline void motorDuty(uint8_t channel, uint8_t duty) {
 #if ESP_ARDUINO_VERSION_MAJOR >= 3
   ledcWriteChannel(channel, duty);

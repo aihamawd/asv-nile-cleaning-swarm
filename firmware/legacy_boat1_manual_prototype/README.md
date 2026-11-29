@@ -1,12 +1,12 @@
 # Inherited Boat 1 manual prototype firmware
 
-> **Status: MANUAL PROTOTYPE / TEST CODE — NOT THE FINAL I.D.R.A.K. AUTONOMOUS CONTROL SOFTWARE**
+> **Status: MANUAL PROTOTYPE / TEST CODE — NOT THE FINAL AUTONOMOUS CONTROL SOFTWARE**
 
 These Arduino sketches are retained as engineering evidence from commissioning the inherited Boat 1 hardware. Their purpose is to prove that the inherited propulsion, radio, camera and display hardware can be exercised safely enough for controlled prototype tests.
 
 ## Architecture boundary
 
-The **actual I.D.R.A.K. system is autonomous**.
+The **actual project system is autonomous**.
 
 The target project architecture remains:
 
