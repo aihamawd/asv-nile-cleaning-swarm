@@ -17,5 +17,4 @@
 - Both #66–#71: evidence continuously, report ready 25 May, submit 1 June.
 
 See MASTER_EXECUTION_PLAN.md and GANTT.md. All gates require evidence; no issue closure from schedule change.
-
 Boat 1 progress: see ../commissioning/BOAT1_PROGRESS_2026-11-29.md.
