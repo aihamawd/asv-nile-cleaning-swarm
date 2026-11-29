@@ -1,3 +1,10 @@
+# FAIL-002 / EXP-003 — First in-water propulsion power interruption
+
+**29 November 2026 — operator correction:** The ESP electronics fuse was actually intact. The motor supply fuse was undersized; the power problem is reported fixed. The earlier two-open-fuses diagnosis is superseded. The replacement fuse rating, as-built wiring and measured post-repair load/failsafe test are not yet documented. The earlier reported shared upstream feed topology must be checked against the current wiring. EXP-003 remains a historical failed test, not a successful retest.
+
+<details>
+<summary>Original 21 November report (historical; incorrect two-fuse diagnosis retained for traceability)</summary>
+
 # FAIL-002 / EXP-003 — Both onboard supply fuses opened during first in-water propulsion attempt
 
 **Test:** 2026-11-21, morning (operator-reported)  
@@ -40,3 +47,8 @@
 - [#56 — buoyancy/stability validation](https://github.com/aihamawd/asv-nile-cleaning-swarm/issues/56)
 
 **Release state:** physical testing blocked pending electrical fault identification and safe re-verification. Documentation only; no motor commands, electrical changes or firmware flash issued.
+
+</details>
+
+## Current acceptance
+Repair reported, formal verification pending. Check fuse coordination, wiring and safe cutoff; perform supervised dry/controlled-water retest only after protection verification. No new hardware authorization.
