@@ -1,15 +1,15 @@
 # SYS-001 — Baseline System Architecture
 
-**Status:** Rebaselined 2026-09-28; evidence-driven refinement remains allowed.
+**Status:** Rebaselined 2026-12-01; evidence-driven refinement remains allowed.
 
 ## 1. System context
 
-Mixed fleet of 3–4 physical ASVs for Nile floating-waste collection and water-hyacinth (*Pontederia crassipes*) handling.
+Three heterogeneous ASVs for Nile floating waste, hyacinth and mixed contamination. Optional fourth is not critical path.
 
-- Robot A: new fiberglass build.
-- Robot B: inherited cleaning ASV.
-- Robot C: repurposed legacy ASV.
-- Robot D: optional.
+- **Robot A:** new-build ASV; material and geometry remain evidence-driven (fiberglass candidate).
+- **Boat 1:** existing mechanically modified triangular-bow prototype, provisional Robot B mapping pending inventory; ANSYS verification and propulsion/electrical readiness outstanding.
+- **Remaining inherited ASV:** inspect and retrofit (provisional Robot C mapping).
+- **Robot D:** optional only; not on the submission critical path.
 
 ## 2. Per-vehicle architecture
 
@@ -17,7 +17,7 @@ Where practical, each main ASV uses two processing layers:
 
 ### High-level Linux SBC
 
-Role-sized compute selected by measured workload rather than a mandatory Pi 5.
+Role-sized Raspberry Pi selected by measured workload rather than a mandatory Pi 5.
 
 Responsibilities:
 
@@ -30,7 +30,7 @@ Responsibilities:
 - MCAP logging;
 - optional Wi-Fi maintenance/offload.
 
-### Low-level STM32/autopilot-class controller
+### Universal STM32 auxiliary PCB and low-level navigation controller
 
 Responsibilities:
 
@@ -42,7 +42,7 @@ Responsibilities:
 - leak/current/load/jam monitoring;
 - direct SX1262 LoRa peer link.
 
-The low-level software stack is not frozen: ArduPilot Boat/Pixhawk-class, custom STM32 or another justified marine-capable approach must pass a documented trade study.
+STM32 owns auxiliary I/O, LoRa and independent local protection; primary propulsion/navigation ownership is frozen by #29, avoiding competing command sources. The low-level software stack is not frozen: ArduPilot Boat/Pixhawk-class, custom STM32 or another justified marine-capable approach must pass a documented trade study.
 
 ## 3. Fleet architecture
 
@@ -60,7 +60,7 @@ Each vehicle maintains a local fleet/mission state and exchanges compact peer me
 - dock token/service state;
 - short intent/trajectory.
 
-Baseline allocation is decentralized CBBA-style consensus. Temporary local leadership is allowed for a coalition/dock sequence but is not a permanent master.
+SETS-Core coordinates capacity-aware enclosure, transport, safe release and reconfiguration. CBBA-style assignment is a candidate deterministic task allocation baseline. SETS-M supplies marine physics; SETS-Net multi-group is stretch scope. Temporary local leadership is allowed for a coalition/dock sequence but is not a permanent master.
 
 ## 4. Communication
 
@@ -73,18 +73,16 @@ Communication partition must not remove local safety. Stale ownership is release
 ## 5. Perception
 
 - RGB camera + FloW image dataset + YOLO baseline.
-- No new training dataset required.
+- Reuse available image datasets; segmentation needs suitable labels and local verification.
 - ToF for final docking/close clearance.
 - 2D LiDAR conditional by role and demonstrated need.
 - Radar excluded from the current baseline.
 
 ## 6. Payload architecture
 
-### Floating waste
-Guide/funnel → capture/feed → retention/bin → fill/load state → unload.
+### Floating waste / Pontederia / mixed contamination
 
-### Pontederia
-Intact pickup preferred. Cutting-assisted handling is conditional on dense-mat tests. Design includes feed/retention, anti-wrap, current/jam detection and escaped-fragment measurement.
+Detect and verify target → assess available force and safety envelopes → separate dense mats by wedge where required → deploy and verify enclosure → distribute towline loads → transport to shore → controlled release. Tether geometry, clearance, tension, anti-wrap and safe fault isolation are first-class. Optional cutter/feed only after evidence; no blind reversal when net/rope obstruction is suspected.
 
 ### Dock/service
 GNSS coarse approach → marker pose → ToF final range → mechanical guides/contact → unload → optional charge → token release.
@@ -96,7 +94,7 @@ GNSS coarse approach → marker pose → ToF final range → mechanical guides/c
 - MATLAB/Simulink + MSS;
 - ROS 2 + Gazebo Harmonic + VRX;
 - ArduPilot SITL where selected;
-- QGIS/Sentinel mission mapping;
+- QGIS/Sentinel-1/2 suspected hotspots, geofences and mission mapping; not real-time steering;
 - Foxglove/PlotJuggler/MCAP evidence.
 
 Known simulated current/wind is used to evaluate estimators; real logs validate generalization.
@@ -117,7 +115,7 @@ Still evidence-driven:
 - exact battery sizes per boat;
 - low-level autopilot/controller platform;
 - exact SBC by role;
-- final collector/cutter/feed topology;
+- final net/boom, attachment and optional cutter/feed topology;
 - final dock/unloader;
 - whether any boat justifies LiDAR;
 - custom PCB partitioning and revision;

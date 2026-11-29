@@ -10,7 +10,7 @@
 **Aiham Moustafa Awad · Omar Mohamed Bakr**
 
 [![CI](https://github.com/aihamawd/asv-nile-cleaning-swarm/actions/workflows/ci.yml/badge.svg)](https://github.com/aihamawd/asv-nile-cleaning-swarm/actions/workflows/ci.yml)
-![Status](https://img.shields.io/badge/Status-Architecture%20Freeze%20%2B%20Pre--Build-2ea44f)
+![Status](https://img.shields.io/badge/Status-Engineering%20Development-2ea44f)
 ![Fleet](https://img.shields.io/badge/Fleet-3--4%20Heterogeneous%20ASVs-0969da)
 ![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros&logoColor=white)
 ![Gazebo](https://img.shields.io/badge/Gazebo-Harmonic-F58113)
@@ -23,29 +23,16 @@
 
 ---
 
-## Current project baseline — 28 September 2026
+## December 2026 execution rebaseline
 
-The project targets a **mixed physical fleet of 3–4 ASVs**:
+Effective 2026-12-01; final submission **2027-06-01**. The current triangular-bow Boat 1 has completed its reported mechanical edits, not its engineering acceptance. See [FAIL-002](docs/commissioning/BOAT1_IN_WATER_POWER_LOSS_FAIL-002_2026-11-21.md): water propulsion remains blocked until electrical fault clearance is evidenced. Three heterogeneous vessels are the target: Boat 1, a new build, and another inherited retrofit. Exact B/C mapping remains provisional.
 
-- **Robot A:** one new fiberglass ASV designed and fabricated from scratch.
-- **Robot B:** inherited 2025/2026 MSA cleaning ASV, restored and measured before modification.
-- **Robot C:** repurposed legacy platform selected after condition/capability audit.
-- **Robot D:** optional fourth legacy platform only if technically viable and useful.
+**SETS — Swarm Enclosure and Transport System** is the proposed domain-independent cooperative manipulation protocol; SETS-M is the marine implementation. SETS-Net is a multi-group extension, not required physical scope. Marine missions cover floating waste, dense water hyacinth and mixed contamination using wedge separation, containment nets and cooperative towing. Intact removal is preferred; cutters and onboard collection are conditional, not the default mechanism. Dock/service remains a requirement, with simplest safe shore handover prioritized. See [protocol scope](docs/architecture/SETS-CORE-v0.1.md) and [execution plan](docs/project-management/MASTER_EXECUTION_PLAN.md).
 
-The fleet is intentionally **heterogeneous**. Vehicles do not need identical hulls, propulsion, compute, sensors or payloads. They share a minimum mission, health, navigation and communication contract.
-
-### Current engineering position
-
-**Architecture freeze + pre-build engineering.** Immediate priorities are:
-
-1. finish legacy fleet inventory and measured baseline;
-2. solve Robot A hydrostatics, displacement, CG/CB, trim, payload and fiberglass structure;
-3. size propulsion from required loaded speed/current performance and bench thrust-current data;
-4. bench-test floating-waste collection and Pontederia handling/cutter concepts before freezing mechanisms;
-5. freeze the low-level control-stack decision (ArduPilot Boat/Pixhawk-class vs custom STM32; PX4 only if justified);
-6. implement the Pi ↔ STM32 interface and STM32 ↔ SX1262 peer-radio path;
-7. establish first MSS and VRX/Gazebo current/wind simulation baselines;
-8. prepare the FloW image-only YOLO perception pipeline without creating a new training dataset.
+- **Robot A:** new-build ASV; material and geometry remain evidence-driven (fiberglass candidate).
+- **Boat 1:** existing mechanically modified triangular-bow prototype, provisional Robot B mapping pending inventory; ANSYS verification and propulsion/electrical readiness outstanding.
+- **Remaining inherited ASV:** inspect and retrofit (provisional Robot C mapping).
+- **Robot D:** optional only; not on the submission critical path.
 
 ## System architecture
 
@@ -109,11 +96,11 @@ A role-sized Linux SBC handles:
 - rosbag2/MCAP logging;
 - optional Wi-Fi maintenance and data offload.
 
-A Raspberry Pi family board is one option; no specific Pi generation is mandatory.
+Raspberry Pi is the high-level visual/mission controller; exact model remains role- and benchmark-dependent.
 
 ### Low-level real-time controller
 
-The STM32/autopilot-class layer handles:
+The common STM32 auxiliary PCB handles radio, health, real-time auxiliary I/O and interlocks. A selected marine autopilot or validated STM32 navigation stack owns primary propulsion commands; ownership is frozen by #29. Together the low-level layers handle:
 
 - GNSS + IMU + external compass state estimation;
 - heading, speed and differential-thrust control;
@@ -143,17 +130,9 @@ An operator laptop may monitor and configure the fleet, but loss of that laptop 
 
 ## Mission payloads
 
-### Floating waste collection
+### Floating waste and water hyacinth
 
-Robot B provides the inherited passive-net baseline. Candidate improvements include bow guides/funnel geometry, powered feed/conveyor where justified, retention/backflow control, fill/load estimation and a compatible unloading interface.
-
-### Water hyacinth
-
-Use the accepted name **water hyacinth (*Pontederia crassipes*; syn. *Eichhornia crassipes*)**.
-
-The project prioritizes **intact mechanical removal where practical**. Cutting is assistance for dense mats, not the default goal. Candidate cutter/feed systems are selected from measured feedability, entanglement, cutting force, motor current, fragment escape, maintainability and safety.
-
-No herbicide application is part of the ASV baseline.
+SETS-M encloses and transports floating solid waste, dense *Pontederia crassipes* mats and mixed contamination. The triangular bow opens separation corridors; coordinated nets/booms enclose a feasible patch and vessels tow it to shore. Estimate capture capacity from measured thrust, drag, net loads, energy and control margins. Retain intact plants where practical; optional cutters or onboard collector functions require measured justification. No herbicide. Prevent root and self-net entanglement via protected propulsion, line routing, tension sensing, fault isolation and validated recovery. Satellite Sentinel-1/2 + QGIS identify suspect mission polygons; onboard vision verifies local targets.
 
 ### Docking and unloading
 
@@ -164,7 +143,7 @@ GNSS/compass coarse approach → AprilTag/ArUco relative alignment → ToF final
 ## Perception
 
 - **RGB camera + FloW image dataset + YOLO** is the floating-waste baseline.
-- The project will **reuse FloW** rather than create a new training dataset.
+- Reuse FloW image-only and available datasets for YOLO fine-tuning; vegetation segmentation requires suitable annotated data, otherwise use a validated deterministic/manual boundary baseline.
 - **2D LiDAR** is conditional and role-specific for obstacle/dock geometry.
 - **ToF** is intended for close-range docking/clearance and must be characterized over water/sunlight.
 - **Radar is not in the current baseline.**
@@ -240,7 +219,7 @@ See:
 
 - **Aiham:** electrical, power/protection, embedded, compute, custom PCB, navigation/control, propulsion electrical, sensing, communication, simulation/control integration.
 - **Omar:** mechanical, hull/fiberglass/structure, hydrostatics/stability, collection, Pontederia mechanics, cutter/feed, dock mechanics, fabrication.
-- **Both:** requirements, ROS 2 interfaces, decentralized fleet software, perception integration, validation, evidence and final academic delivery.
+- **Both:** interface reviews, physical integration, experiments, evidence and academic delivery; Aiham leads all control/software/electrical and propulsion sizing; Omar leads CAD, ANSYS, mechanical design/fabrication.
 
 ## Safety boundary
 
@@ -248,4 +227,4 @@ Repository changes, CI, simulation and code review do **not** authorize physical
 
 ---
 
-**Last architecture rebaseline:** 2026-09-28
+**Last architecture rebaseline:** 2026-12-01 (planning effective date)
