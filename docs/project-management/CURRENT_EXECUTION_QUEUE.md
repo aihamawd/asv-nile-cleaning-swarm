@@ -1,48 +1,19 @@
-# Current Execution Queue
+# Current Execution Queue — effective 2026-12-01
 
-**Architecture rebaseline:** 28 September 2026  
-**Current state:** architecture freeze + pre-build engineering.
+## P0 now
+- Omar #15/#20/#22: Boat 1 as-built CAD and parameters 7 Dec; Fluent drag curves 12 Dec, Mechanical structural cases 15 Dec, hydrostatics 18 Dec. Mechanical edits reported complete only; not acceptance.
+- Aiham #17/#25/#26/#28: FAIL-002 electrical containment, measured thrust/current, motor sizing using inverse kinematics and Euler–Lagrange inverse dynamics, wedge penetration and net towing; readiness decision 21 Dec. No powered water test until safe clearance.
+- Aiham #29/#30/#31/#33: control ownership, single-ASV ROS 2 Jazzy/Gazebo Harmonic/VRX; model parameter provenance.
+- Aiham #41/#46/#47/#48/#50: SETS-Core v0.1 by 21 Dec; domain-independent capability profiles/state machine, deterministic safety and fault handling.
+- Omar #19/#21/#22/#23: after Boat 1 simulation, new build + inherited retrofit designs; freeze 25 Jan, finish assembly 15 Feb.
+- Aiham #45: Sentinel-1/2 QGIS map-to-mission preparation, Jan–Feb; local verification.
+- Both #35–#40: wedge, net/boom, anti-entanglement, tension/release and towing experiments; cutter conditional, never default.
 
-The project is still closing M1 evidence while selected M2–M5 design activities proceed in parallel where they do not depend on unknown legacy measurements.
+## Next
+- Aiham #27/#28/#42–#44: universal STM32 PCB I/O freeze 24 Jan, manufacturing release 31 Jan, dev-board firmware in parallel, PCB bring-up 21 Feb.
+- Aiham #34: existing dataset audit, YOLO fine-tuning and segmentation where labels support it; Pi benchmarks.
+- Aiham #32/#50–#54: Pi/STM32/autopilot integration, communications, safe reconfiguration, service.
+- Both #55–#65: progressive tests, integration 31 Mar, controlled tests 30 Apr, final functional freeze 17 May.
+- Both #66–#71: evidence continuously, report ready 25 May, submit 1 June.
 
-## Execute now
-
-1. **#14 — M1.1** Recover legacy assets and complete handover inventory.
-2. **#15 — M1.2** Mechanical/CAD/hull integrity audit.
-3. **#16 — M1.3** Electrical/control/software/compute/sensor legacy audit.
-4. **#17 — M1.4** Restore/run at least one legacy platform as-is and record measured baseline.
-5. **#20 — M2.2** Hydrostatics, buoyancy, payload, CG/CB, trim and stability.
-6. **#25 — M3.2** Propulsion thrust/current sizing and bench characterisation.
-7. **#29 — M4.1** Low-level control-stack trade study: ArduPilot Boat/Pixhawk-class vs custom STM32; PX4 only if justified.
-8. **#35/#36** Collection/Pontederia requirements and mechanism trade study.
-9. **#33** Establish MSS + VRX/Gazebo current/wind simulation baseline.
-10. **#26/#27** Prepare FloW image-only YOLO pipeline and role-appropriate camera/ToF/LiDAR architecture.
-
-## Next gate
-
-Close **M1** only after the actual fleet inventory, baseline measurements, risks and open assumptions are explicit.
-
-Immediately after that:
-
-- freeze Robot A fiberglass hull envelope from hydrostatics;
-- freeze propulsion hardware only after thrust/current evidence;
-- freeze Pi/STM32/SX1262 interfaces;
-- prototype collector/Pontederia handling and dock/unloading hardware;
-- start controlled single-ASV navigation/perception testing.
-
-## Do not freeze yet
-
-Do not lock the following without evidence:
-
-- exact Robot A dimensions before buoyancy/stability;
-- exact thruster/motor before loaded thrust/current sizing;
-- cutter topology/motor before contained cutting/feed tests;
-- mandatory Pi 5 or identical SBC across the fleet;
-- fleet-wide LiDAR;
-- radar;
-- a mandatory shore Fleet Manager;
-- custom PCB high-current power stage before interfaces/loads are proven.
-
-## Gate rule
-
-Exploration may run in parallel, but fabrication and field commitments must reference calculations, tests or an approved design decision.
+See MASTER_EXECUTION_PLAN.md and GANTT.md. All gates require evidence; no issue closure from schedule change.
