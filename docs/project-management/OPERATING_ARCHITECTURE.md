@@ -1,9 +1,9 @@
-# Final-Year Project Operating Architecture — v3
+# Final-Year Project Operating Architecture — v4
 
 **Project:** Cooperative Autonomous Surface Vehicle Swarm for Nile Surface Cleaning  
 **Students:** Aiham Moustafa Awad · Omar Mohamed Bakr  
 **Operational repository:** `aihamawd/asv-nile-cleaning-swarm`  
-**Rebaseline:** 28 September 2026
+**Rebaseline:** 1 December 2026
 
 ## 1. Source of truth
 
@@ -13,12 +13,12 @@ Do not introduce a second independent task/schedule database.
 
 ## 2. Engineering baseline
 
-The physical target is 3–4 heterogeneous ASVs:
+The physical target is three heterogeneous ASVs (optional fourth off critical path).
 
-- Robot A new fiberglass build;
-- Robot B inherited MSA cleaning ASV;
-- Robot C repurposed legacy platform;
-- Robot D optional.
+- **Robot A:** new-build ASV; material and geometry remain evidence-driven (fiberglass candidate).
+- **Boat 1:** existing mechanically modified triangular-bow prototype, provisional Robot B mapping pending inventory; ANSYS verification and propulsion/electrical readiness outstanding.
+- **Remaining inherited ASV:** inspect and retrofit (provisional Robot C mapping).
+- **Robot D:** optional only; not on the submission critical path.
 
 Common interfaces are standardized; hardware is role-specific where appropriate.
 
@@ -27,7 +27,7 @@ Common interfaces are standardized; hardware is role-specific where appropriate.
 Per main ASV:
 
 - high-level Linux SBC: ROS 2, perception, mission, decentralized fleet agent, advisory ML, logging;
-- STM32/autopilot-class low-level controller: navigation/control, hard safety, auxiliaries, interlocks;
+- Universal STM32 auxiliary PCB: real-time I/O, SX1262, health, interlocks; marine autopilot or validated STM32 stack owns navigation/propulsion per #29;
 - SX1262 transceiver directly on STM32 for compact peer fleet traffic;
 - GNSS + IMU + compass minimum navigation set.
 
@@ -35,7 +35,7 @@ No ESP32 requirement. No mandatory shore Fleet Manager.
 
 ## 4. Fleet execution model
 
-Each Pi/SBC runs the same decentralized fleet agent.
+Each Pi runs the decentralized SETS-Core agent with a SETS-M domain adapter. SETS-Net multi-group coordination is stretch scope. See ../architecture/SETS-CORE-v0.1.md.
 
 Baseline behavior:
 
@@ -95,7 +95,7 @@ Record: question, vehicle/configuration, hardware revision, software commit, env
 
 ## 11. Schedule
 
-Issue hierarchy and current repository Gantt are the controlled plan. Historical dates are not silently rewritten. The 28 Sep rebaseline is explicitly documented in `GANTT.md`.
+Issue hierarchy and current repository Gantt are the controlled plan. Historical dates are not silently rewritten. The 1 Dec rebaseline is documented in GANTT.md; hard submission deadline 1 June 2027.
 
 ## 12. AI/ML authority
 
