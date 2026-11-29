@@ -3,12 +3,12 @@
 Effective 2026-12-01. Hard submission: 2027-06-01. Supersedes September planning dates; historical evidence remains in git. Targets are planning commitments, not evidence of completion.
 
 ## Scope and ownership
-Three heterogeneous vessels: existing mechanically modified Boat 1 (B mapping provisional), new Robot A, and remaining inherited retrofit (C mapping provisional). Optional D and physical cross-domain SETS/SETS-Net are stretch. Omar owns CAD, all ANSYS simulations, mechanical design/fabrication and mechanisms. Aiham owns motor sizing for all boats, power, control, ROS 2/VRX, SETS, GIS, PCB, firmware, perception and Pi software. Joint physical trials, interfaces, evidence and report. No unverified task is marked complete. FAIL-002 remains a powered-water-test blocker until resolved.
+Three heterogeneous vessels: existing mechanically modified Boat 1 (B mapping provisional), new Robot A, and remaining inherited retrofit (C mapping provisional). Optional D and physical cross-domain SETS/SETS-Net are stretch. Omar owns CAD, all ANSYS simulations, mechanical design/fabrication and mechanisms. Aiham owns motor sizing for all boats, power, control, ROS 2/VRX, SETS, GIS, PCB, firmware, perception and Pi software. Joint physical trials, interfaces, evidence and report. No unverified task is marked complete. FAIL-002 power issue reported fixed 29 Nov (ESP fuse intact; undersized motor supply fuse); verify corrected protection and supervised retest before powered-water acceptance.
 
 ## Gates
 | ID | Issue | Work package | Start | Target | Lead | Gate output |
 |---|---|---|---|---|---|---|
-| M1 | #3 | Requirements and fleet characterisation | 2026-08-24 | 2026-12-07 | Both | As-built Boat 1 parameter release; inventory remaining vessels; record unresolved electrical FAIL-002 and mapping. |
+| M1 | #3 | Requirements and fleet characterisation | 2026-08-24 | 2026-12-07 | Both | As-built Boat 1 parameter release; inventory remaining vessels; record FAIL-002 reported repair and pending verification; confirm mapping. |
 | M2 | #4 | Mechanical hull and payload readiness | 2026-09-15 | 2027-02-28 | Omar | Boat 1 simulation 15 Dec, new build and retrofit design freeze 25 Jan, assembly 15 Feb, acceptance 28 Feb. |
 | M3 | #5 | Power propulsion and embedded electrical integration | 2026-09-20 | 2027-02-28 | Aiham | Boat 1 motor sizing and readiness decision 21 Dec; other propulsion 24 Jan; PCB release 31 Jan, bring-up 21 Feb. |
 | M4 | #6 | Single ASV autonomy perception and simulation | 2026-10-01 | 2027-02-28 | Aiham | VRX baseline 31 Dec; single-ASV control 10 Jan; YOLO/Pi and individual subsystem demos by 28 Feb. |

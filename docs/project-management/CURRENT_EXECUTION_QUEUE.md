@@ -2,7 +2,7 @@
 
 ## P0 now
 - Omar #15/#20/#22: Boat 1 as-built CAD and parameters 7 Dec; Fluent drag curves 12 Dec, Mechanical structural cases 15 Dec, hydrostatics 18 Dec. Mechanical edits reported complete only; not acceptance.
-- Aiham #17/#25/#26/#28: FAIL-002 electrical containment, measured thrust/current, motor sizing using inverse kinematics and Euler–Lagrange inverse dynamics, wedge penetration and net towing; readiness decision 21 Dec. No powered water test until safe clearance.
+- Aiham #17/#25/#26/#28: FAIL-002 reported repair verification (ESP fuse intact; motor supply fuse undersized), measured thrust/current, motor sizing using inverse kinematics and Euler–Lagrange inverse dynamics, wedge penetration and net towing; readiness decision 21 Dec. No powered water test until safe clearance.
 - Aiham #29/#30/#31/#33: control ownership, single-ASV ROS 2 Jazzy/Gazebo Harmonic/VRX; model parameter provenance.
 - Aiham #41/#46/#47/#48/#50: SETS-Core v0.1 by 21 Dec; domain-independent capability profiles/state machine, deterministic safety and fault handling.
 - Omar #19/#21/#22/#23: after Boat 1 simulation, new build + inherited retrofit designs; freeze 25 Jan, finish assembly 15 Feb.
@@ -17,3 +17,4 @@
 - Both #66–#71: evidence continuously, report ready 25 May, submit 1 June.
 
 See MASTER_EXECUTION_PLAN.md and GANTT.md. All gates require evidence; no issue closure from schedule change.
+Boat 1 progress: see ../commissioning/BOAT1_PROGRESS_2026-11-29.md.

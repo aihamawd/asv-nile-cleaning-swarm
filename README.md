@@ -25,7 +25,7 @@
 
 ## December 2026 execution rebaseline
 
-Effective 2026-12-01; final submission **2027-06-01**. The current triangular-bow Boat 1 has completed its reported mechanical edits, not its engineering acceptance. See [FAIL-002](docs/commissioning/BOAT1_IN_WATER_POWER_LOSS_FAIL-002_2026-11-21.md): water propulsion remains blocked until electrical fault clearance is evidenced. Three heterogeneous vessels are the target: Boat 1, a new build, and another inherited retrofit. Exact B/C mapping remains provisional.
+Effective 2026-12-01; final submission **2027-06-01**. The current triangular-bow Boat 1 has completed its reported mechanical edits, not its engineering acceptance. See [FAIL-002](docs/commissioning/BOAT1_IN_WATER_POWER_LOSS_FAIL-002_2026-11-21.md): power issue reported fixed 29 Nov (ESP fuse intact; undersized motor supply fuse); corrected protection and supervised retest remain pending. Three heterogeneous vessels are the target: Boat 1, a new build, and another inherited retrofit. Exact B/C mapping remains provisional.
 
 **SETS — Swarm Enclosure and Transport System** is the proposed domain-independent cooperative manipulation protocol; SETS-M is the marine implementation. SETS-Net is a multi-group extension, not required physical scope. Marine missions cover floating waste, dense water hyacinth and mixed contamination using wedge separation, containment nets and cooperative towing. Intact removal is preferred; cutters and onboard collection are conditional, not the default mechanism. Dock/service remains a requirement, with simplest safe shore handover prioritized. See [protocol scope](docs/architecture/SETS-CORE-v0.1.md) and [execution plan](docs/project-management/MASTER_EXECUTION_PLAN.md).
 
